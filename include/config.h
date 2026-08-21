@@ -1,10 +1,16 @@
 #pragma once
 
 // ---------------------------------------------------------------------------
-// Configuración de pines - ajustar según el cableado real de tu placa.
-// Los pines por defecto evitan los "strapping pins" del ESP32-C3
-// (GPIO2, GPIO8, GPIO9), que pueden causar problemas de arranque si quedan
-// en el estado incorrecto.
+// Configuración de pines - probada con placa ESP32-C3 SuperMini.
+//
+// Se evitan a propósito:
+//   GPIO2, GPIO8, GPIO9  -> strapping pins del ESP32-C3 (afectan el modo de
+//                           arranque). En la SuperMini, además, GPIO8 tiene
+//                           el LED azul integrado y GPIO9 el botón BOOT.
+//   GPIO18, GPIO19       -> USB nativo (no vienen expuestos en el header de
+//                           la SuperMini; se usan para el Serial por USB-C).
+//
+// Si usás otra placa ESP32-C3, ajustá estos valores según su pinout.
 // ---------------------------------------------------------------------------
 
 // --- Pantalla OLED SH1106 1.3" (I2C) ---

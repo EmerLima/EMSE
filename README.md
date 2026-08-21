@@ -8,7 +8,7 @@ sonando. Al arrancar reproduce una melodía de bienvenida a modo de demo.
 
 | Componente              | Notas                                             |
 |--------------------------|----------------------------------------------------|
-| ESP32-C3 (DevKitM-1 u otra placa C3) | Cualquier placa C3 sirve, ajustando pines |
+| ESP32-C3 **SuperMini**   | El pinout por defecto está probado con esta placa. Otras placas C3 también sirven, ajustando pines. |
 | OLED SH1106 1.3" (I2C)   | 128x64 px, 4 pines (VCC, GND, SDA, SCL)            |
 | Buzzer **pasivo**        | Necesario para generar tonos variables (PWM)       |
 | 4x pulsadores táctiles 6x6mm | Uno por nota                                   |
@@ -26,9 +26,10 @@ sonando. Al arrancar reproduce una melodía de bienvenida a modo de demo.
 | Botón 4 (FA)  | GPIO20       |
 
 Los botones usan `INPUT_PULLUP`: van del pin a GND, sin resistencia externa.
-Los pines evitan los *strapping pins* del C3 (GPIO2, GPIO8, GPIO9) para no
-interferir con el arranque. Si tu placa usa otro mapeo de pines, sólo hace
-falta tocar `include/config.h`.
+Los pines evitan los *strapping pins* del C3 (GPIO2, GPIO8, GPIO9) y los
+pines de USB nativo (GPIO18/19), que en la SuperMini no están expuestos en
+el header (GPIO8 tiene el LED azul integrado, GPIO9 el botón BOOT). Si tu
+placa usa otro mapeo de pines, sólo hace falta tocar `include/config.h`.
 
 ## Arquitectura (sistema embebido: superloop no bloqueante)
 
