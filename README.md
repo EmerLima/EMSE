@@ -15,15 +15,22 @@ sonando. Al arrancar reproduce una melodía de bienvenida a modo de demo.
 
 ## Conexionado (por defecto, ver `include/config.h`)
 
-| Señal         | Pin ESP32-C3 |
-|---------------|--------------|
-| OLED SDA      | GPIO5        |
-| OLED SCL      | GPIO6        |
-| Buzzer        | GPIO4        |
-| Botón 1 (DO)  | GPIO3        |
-| Botón 2 (RE)  | GPIO7        |
-| Botón 3 (MI)  | GPIO10       |
-| Botón 4 (FA)  | GPIO20       |
+Pinout elegido para que el cableado quede lo más lineal posible: la OLED
+usa 4 pines **consecutivos** del lado izquierdo del header (GND, 3V3,
+GPIO4, GPIO3), y el buzzer + los 4 botones usan el lado derecho, con un
+único salto obligado (los pines de arranque GPIO9/GPIO8).
+
+| Señal         | Pin ESP32-C3 | Lado header |
+|---------------|--------------|-------------|
+| OLED GND      | GND          | izquierdo   |
+| OLED VCC      | 3V3          | izquierdo   |
+| OLED SDA      | GPIO4        | izquierdo   |
+| OLED SCL      | GPIO3        | izquierdo   |
+| Buzzer        | GPIO20       | derecho     |
+| Botón 1 (DO)  | GPIO10       | derecho     |
+| Botón 2 (RE)  | GPIO7        | derecho     |
+| Botón 3 (MI)  | GPIO6        | derecho     |
+| Botón 4 (FA)  | GPIO5        | derecho     |
 
 Los botones usan `INPUT_PULLUP`: van del pin a GND, sin resistencia externa.
 Los pines evitan los *strapping pins* del C3 (GPIO2, GPIO8, GPIO9) y los
