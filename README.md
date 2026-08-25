@@ -114,6 +114,14 @@ pio run -t upload      # compilar y flashear
 pio device monitor      # monitor serie
 ```
 
+## App de celular (opcional)
+
+En `mobile-app/` hay una app React Native/Expo para iOS que se conecta
+por BLE y toca las 4 notas como si fueran botones físicos. Ver
+[`mobile-app/README.md`](mobile-app/README.md) para el setup (pensado
+para desarrollar desde Windows, compilando y distribuyendo por
+TestFlight sin necesitar una Mac).
+
 ## Próximos pasos posibles
 
 - Agregar más notas/octavas si se suman más botones.

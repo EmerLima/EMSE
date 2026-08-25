@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Piano ESP32",
+    "slug": "piano-esp32",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.emerlima.pianoesp32",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "Se usa Bluetooth para conectarse al piano ESP32-C3 y tocar notas de forma remota.",
+        "NSBluetoothPeripheralUsageDescription": "Se usa Bluetooth para conectarse al piano ESP32-C3 y tocar notas de forma remota."
+      }
+    },
+    "android": {
+      "package": "com.emerlima.pianoesp32",
+      "permissions": ["BLUETOOTH_SCAN", "BLUETOOTH_CONNECT"]
+    }
+  }
+}

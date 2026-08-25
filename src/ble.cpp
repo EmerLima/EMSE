@@ -51,8 +51,11 @@ void bleBegin(const char *deviceName) {
   server->setCallbacks(new ServerCallbacks());
 
   NimBLEService *service = server->createService(SERVICE_UUID);
+  // WRITE_NR (write sin respuesta) además de WRITE: menos latencia para
+  // presionar/soltar notas en tiempo real, sin esperar el ACK de cada byte.
   NimBLECharacteristic *commandChar = service->createCharacteristic(
-      COMMAND_CHARACTERISTIC_UUID, NIMBLE_PROPERTY::WRITE);
+      COMMAND_CHARACTERISTIC_UUID,
+      NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR);
   commandChar->setCallbacks(new CommandCallbacks());
 
   service->start();
