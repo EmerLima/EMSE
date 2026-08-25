@@ -3,6 +3,8 @@
 Mini-teclado musical embebido: 4 botones disparan notas en un buzzer pasivo
 (vía PWM/LEDC) y una pantalla OLED SH1106 de 1.3" muestra qué nota está
 sonando. Al arrancar reproduce una melodía de bienvenida a modo de demo.
+También expone un servicio BLE para tocar las mismas 4 notas desde una app
+de celular (ver [BLE](#ble-botones-virtuales) más abajo).
 
 ## Hardware
 
@@ -49,6 +51,7 @@ include/          Headers públicos de cada módulo (drivers + app)
   melody_player.h Reproductor de melodías no bloqueante
   display.h       Driver de la OLED (U8g2)
   melodies.h       Datos de melodías (ej. demo de bienvenida)
+  ble.h           Servidor BLE: botones virtuales por GATT
 src/               Implementación de cada módulo
   main.cpp         setup()/loop(): arma el superloop
 ```
@@ -71,6 +74,37 @@ melodía.
 - **`display.h/.cpp`**: wrapper fino sobre U8g2 con funciones de alto nivel
   (`displayShowNote`, `displayShowIdle`, etc.) para que `main.cpp` no
   dependa directamente de la librería gráfica.
+- **`ble.h/.cpp`**: servidor BLE (NimBLE) con un botón virtual por
+  característica GATT. El callback de escritura corre en la tarea de BLE,
+  no en `loop()`: sólo encola el evento en una cola de FreeRTOS, que
+  `main.cpp` vacía de forma no bloqueante en cada vuelta.
+
+## BLE (botones virtuales)
+
+El ESP32-C3 usa su radio integrada (no hace falta hardware extra) y
+anuncia el dispositivo como **`Piano-ESP32`**.
+
+| | UUID |
+|---|---|
+| Servicio          | `7a2b0001-1234-4a5b-8c9d-0123456789ab` |
+| Característica (WRITE) | `7a2b0002-1234-4a5b-8c9d-0123456789ab` |
+
+Protocolo: un solo byte por escritura.
+
+```
+bit 7 (0x80) = 1 presionar / 0 soltar
+bits 0-1     = índice de nota: 0=DO, 1=RE, 2=MI, 3=FA
+
+0x80 -> presionar DO   0x00 -> soltar DO
+0x81 -> presionar RE   0x01 -> soltar RE
+0x82 -> presionar MI   0x02 -> soltar MI
+0x83 -> presionar FA   0x03 -> soltar FA
+```
+
+Un botón virtual se comporta exactamente igual que uno físico (mismo
+código en `main.cpp`): sostener = nota sostenida, soltar = corta el
+sonido. Si suena la melodía de bienvenida, los eventos BLE se ignoran
+igual que los botones físicos.
 
 ## Compilar y flashear (PlatformIO)
 

@@ -1,5 +1,6 @@
 #include <Arduino.h>
 
+#include "ble.h"
 #include "button.h"
 #include "buzzer.h"
 #include "config.h"
@@ -38,12 +39,30 @@ static MelodyPlayer melodyPlayer;
 static int8_t activeNoteIndex = -1;  // -1 = ninguna tecla sostenida
 static bool wasMelodyPlaying = false;
 
+// Un botón físico y un botón virtual (BLE) disparan exactamente lo mismo:
+// no importa el origen, sólo el índice de nota (0=DO..3=FA).
+static void handleNotePress(uint8_t index) {
+  buzzerNoteOn(noteButtons[index].frequency);
+  displayShowNote(noteButtons[index].name);
+  activeNoteIndex = index;
+}
+
+static void handleNoteRelease(uint8_t index) {
+  if (activeNoteIndex != index) {
+    return;
+  }
+  buzzerNoteOff();
+  displayShowIdle();
+  activeNoteIndex = -1;
+}
+
 void setup() {
   Serial.begin(115200);
 
   buzzerBegin();
   displayInit();
   melodyPlayer.begin();
+  bleBegin("Piano-ESP32");
 
   for (uint8_t i = 0; i < NUM_BUTTONS; i++) {
     buttonInit(noteButtons[i].button, buttonPins[i]);
@@ -73,15 +92,23 @@ void loop() {
     }
 
     if (noteButtons[i].button.pressedEvent) {
-      buzzerNoteOn(noteButtons[i].frequency);
-      displayShowNote(noteButtons[i].name);
-      activeNoteIndex = i;
+      handleNotePress(i);
     }
 
-    if (noteButtons[i].button.releasedEvent && activeNoteIndex == i) {
-      buzzerNoteOff();
-      displayShowIdle();
-      activeNoteIndex = -1;
+    if (noteButtons[i].button.releasedEvent) {
+      handleNoteRelease(i);
+    }
+  }
+
+  BleButtonEvent bleEvent;
+  while (!melodyPlaying && blePollEvent(bleEvent)) {
+    if (bleEvent.buttonIndex >= NUM_BUTTONS) {
+      continue;
+    }
+    if (bleEvent.pressed) {
+      handleNotePress(bleEvent.buttonIndex);
+    } else {
+      handleNoteRelease(bleEvent.buttonIndex);
     }
   }
 }
