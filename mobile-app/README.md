@@ -1,9 +1,11 @@
-# Piano ESP32 — app iOS (React Native + Expo)
+# Piano ESP32 — app Android + iOS (React Native + Expo)
 
 App para tocar las 4 notas del Piano ESP32-C3 por Bluetooth Low Energy,
-como si fueran los botones físicos. Pensada para desarrollarse en
-Windows y compilar/distribuir 100% en la nube (sin necesitar una Mac),
-usando EAS Build + EAS Submit + TestFlight.
+como si fueran los botones físicos. Mismo código para las dos
+plataformas — las pruebas arrancan por **Android** (build gratis e
+instalación directa, sin cuenta paga) y en paralelo se distribuye a
+**iOS** por TestFlight (ver más abajo), todo compilado en la nube con
+EAS Build, sin necesitar una Mac ni Android Studio.
 
 ## Cómo funciona
 
@@ -22,16 +24,37 @@ usando EAS Build + EAS Submit + TestFlight.
 cd mobile-app
 npm install
 npm install -g eas-cli
-eas login          # con tu Apple ID / cuenta de Expo
+eas login          # cuenta de Expo (gratis)
 eas build:configure
 ```
 
-`eas build:configure` va a pedir tu **Apple Developer Program**
-(la cuenta paga, u$s99/año) para generar los certificados y el
-`bundleIdentifier` — usá el mismo que está en `app.json`
-(`com.emerlima.pianoesp32`) o cambialo antes si preferís otro.
+Para Android no hace falta nada de Apple ni de Google todavía — la
+cuenta de Expo alcanza. `eas build:configure` te va a pedir el Apple
+Developer Program recién cuando compiles para iOS.
 
-## Compilar y subir a TestFlight (todo en la nube, sin Mac)
+## Android: compilar e instalar (arrancá por acá)
+
+```bash
+npm run build:android:apk
+```
+
+Compila un **APK** en la nube (perfil `preview` de `eas.json`, pensado
+para instalar directo, no para la Play Store). Al terminar, la
+terminal te da un link/QR — abrilo desde el celular y descargá el
+APK. Si es la primera vez, Android te va a pedir habilitar
+**"instalar apps de fuentes desconocidas"** para esa descarga; después
+tocás el archivo y se instala como cualquier app.
+
+Cada vez que cambies algo en `mobile-app/`, repetís el mismo comando
+para generar una build nueva — no hay revisión ni espera, es gratis y
+sin límite de reinstalación (a diferencia de iOS con cuenta gratuita).
+
+Más adelante, si quisieran publicarla en la Play Store en vez de
+instalarla a mano, ahí sí hace falta la cuenta de Google Play Console
+(pago único de u$s25) y usar el perfil `production` (genera un
+`.aab` en vez de `.apk`) — no es necesario para las pruebas.
+
+## iOS: compilar y subir a TestFlight (todo en la nube, sin Mac)
 
 ```bash
 npm run build:ios     # compila el .ipa en los servers de Expo
@@ -46,17 +69,19 @@ desde ahí. Cada nueva build se actualiza igual, sin cables ni Xcode.
 ## Probar mientras desarrollás
 
 `react-native-ble-plx` es un módulo nativo: **no funciona en Expo Go**
-(la app genérica de la App Store). Para iterar rápido sin esperar una
-build completa de EAS cada vez, generá un *development build* una
-sola vez:
+(la app genérica de la store). Para iterar rápido sin compilar una
+build nueva por cada cambio, generá un *development build* una sola
+vez:
 
 ```bash
-eas build --profile development --platform ios
+eas build --profile development --platform android   # o --platform ios
 ```
 
-Instalá esa build (vía TestFlight, como arriba) y después corré
-`npm start` — la development build se conecta a tu servidor local de
-Metro igual que Expo Go, pero con el módulo BLE real adentro.
+Instalá esa build una vez (APK directo en Android, TestFlight en
+iOS) y después corré `npm start` — la development build se conecta a
+tu servidor local de Metro igual que Expo Go, pero con el módulo BLE
+real adentro. Sólo hace falta repetir el build si cambiás algo nativo
+(por ejemplo, la versión de `react-native-ble-plx`).
 
 ## Antes de la primera compilación
 
