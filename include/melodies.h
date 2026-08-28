@@ -52,7 +52,19 @@ static const MelodyNote songDarkRiff[] = {
 };
 static const size_t songDarkRiffLength = sizeof(songDarkRiff) / sizeof(songDarkRiff[0]);
 
-// MI — "Riff Veloz": corrida original ascendente/descendente rápida.
+// MI — Estrellita dónde estás (Twinkle Twinkle Little Star)
+static const MelodyNote songTwinkle[] = {
+    {NOTE_C4, 4}, {NOTE_C4, 4}, {NOTE_G4, 4}, {NOTE_G4, 4}, {NOTE_A4, 4}, {NOTE_A4, 4}, {NOTE_G4, 2},
+    {NOTE_F4, 4}, {NOTE_F4, 4}, {NOTE_E4, 4}, {NOTE_E4, 4}, {NOTE_D4, 4}, {NOTE_D4, 4}, {NOTE_C4, 2},
+    {NOTE_G4, 4}, {NOTE_G4, 4}, {NOTE_F4, 4}, {NOTE_F4, 4}, {NOTE_E4, 4}, {NOTE_E4, 4}, {NOTE_D4, 2},
+    {NOTE_G4, 4}, {NOTE_G4, 4}, {NOTE_F4, 4}, {NOTE_F4, 4}, {NOTE_E4, 4}, {NOTE_E4, 4}, {NOTE_D4, 2},
+    {NOTE_C4, 4}, {NOTE_C4, 4}, {NOTE_G4, 4}, {NOTE_G4, 4}, {NOTE_A4, 4}, {NOTE_A4, 4}, {NOTE_G4, 2},
+    {NOTE_F4, 4}, {NOTE_F4, 4}, {NOTE_E4, 4}, {NOTE_E4, 4}, {NOTE_D4, 4}, {NOTE_D4, 4}, {NOTE_C4, 2},
+};
+static const size_t songTwinkleLength = sizeof(songTwinkle) / sizeof(songTwinkle[0]);
+
+// Corrida original ascendente/descendente rápida, sin asignar por ahora
+// (queda disponible para otro botón futuro).
 static const MelodyNote songFastRiff[] = {
     {NOTE_E5, 16}, {NOTE_D5, 16}, {NOTE_C5, 16}, {NOTE_B4, 16}, {NOTE_A4, 16}, {NOTE_G4, 16}, {NOTE_F4, 16}, {NOTE_E4, 16},
     {NOTE_F4, 16}, {NOTE_G4, 16}, {NOTE_A4, 16}, {NOTE_B4, 16}, {NOTE_C5, 16}, {NOTE_D5, 16}, {NOTE_E5, 16}, {NOTE_E4, 4},
@@ -90,6 +102,6 @@ struct SongInfo {
 static const SongInfo songs[NUM_BUTTONS] = {
     {songHappyBirthday, songHappyBirthdayLength, "Cumple feliz"},
     {song8Bit, song8BitLength, "Jingle 8-bit"},
-    {songFastRiff, songFastRiffLength, "Riff Veloz"},
+    {songTwinkle, songTwinkleLength, "Estrellita"},
     {songHeavyRiff, songHeavyRiffLength, "Riff Pesado"},
 };

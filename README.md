@@ -58,13 +58,13 @@ los dos modos (definido en `LONG_PRESS_MS`, `include/config.h`):
 |---|---|---|
 | 1 (DO) | DO | Cumpleaños Feliz |
 | 2 (RE) | RE | Jingle 8-bit (original) |
-| 3 (MI) | MI | Riff Veloz (original) |
+| 3 (MI) | MI | Estrellita dónde estás |
 | 4 (FA) | FA | Riff Pesado (original) |
 
-Las canciones 2-4 son composiciones propias — un jingle alegre estilo
-videojuego retro y dos riffs con onda metalera (tono menor, ritmo tipo
-palm-mute) — no son transcripciones de canciones existentes, para no
-reproducir material con copyright.
+Cumpleaños Feliz y Estrellita dónde estás son de dominio público. El
+Jingle 8-bit y el Riff Pesado son composiciones propias — no son
+transcripciones de canciones existentes, para no reproducir material con
+copyright.
 
 La pantalla siempre muestra en qué modo estás y cómo volver al otro. Las
 melodías están en `include/melodies.h` — agregar una nueva es sólo sumar
