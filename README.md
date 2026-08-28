@@ -57,9 +57,13 @@ los dos modos (definido en `LONG_PRESS_MS`, `include/config.h`):
 | Botón | Nota (teclado) | Canción |
 |---|---|---|
 | 1 (DO) | DO | Cumpleaños Feliz |
-| 2 (RE) | RE | Estrellita dónde estás |
-| 3 (MI) | MI | Martinillo (Frère Jacques) |
-| 4 (FA) | FA | Para Elisa (fragmento) |
+| 2 (RE) | RE | Riff Oscuro (original) |
+| 3 (MI) | MI | Riff Veloz (original) |
+| 4 (FA) | FA | Riff Pesado (original) |
+
+Los riffs de los botones 2-4 son composiciones propias con onda metalera
+(tono menor, ritmo tipo palm-mute) — no son transcripciones de canciones
+existentes, para no reproducir material con copyright.
 
 La pantalla siempre muestra en qué modo estás y cómo volver al otro. Las
 melodías están en `include/melodies.h` — agregar una nueva es sólo sumar
