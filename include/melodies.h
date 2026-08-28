@@ -31,8 +31,19 @@ static const MelodyNote songHappyBirthday[] = {
 };
 static const size_t songHappyBirthdayLength = sizeof(songHappyBirthday) / sizeof(songHappyBirthday[0]);
 
-// RE — "Riff Oscuro": riff original tipo palm-mute en Mi menor, no es
-// ninguna canción existente (no se transcriben riffs con copyright).
+// RE — "Jingle 8-bit": composición original, alegre y saltarina, estilo
+// videojuego retro genérico (no es de ninguna franquicia existente).
+static const MelodyNote song8Bit[] = {
+    {NOTE_C5, 16}, {NOTE_E5, 16}, {NOTE_G5, 8},
+    {NOTE_C5, 8}, {NOTE_E5, 8}, {NOTE_G5, 8}, {NOTE_E5, 8}, {NOTE_C5, 8}, {NOTE_E5, 8}, {NOTE_G5, 8}, {NOTE_E5, 8},
+    {NOTE_D5, 8}, {NOTE_F5, 8}, {NOTE_A5, 8}, {NOTE_F5, 8}, {NOTE_D5, 8}, {NOTE_F5, 8}, {NOTE_A5, 8}, {NOTE_F5, 8},
+    {NOTE_G4, 8}, {NOTE_C5, 8}, {NOTE_E5, 8}, {NOTE_G5, 8}, {NOTE_F4, 8}, {NOTE_A4, 8}, {NOTE_C5, 8}, {NOTE_F5, 8},
+    {NOTE_G4, 8}, {NOTE_B4, 8}, {NOTE_D5, 8}, {NOTE_G5, 8}, {NOTE_C5, 4}, {NOTE_C5, 4},
+};
+static const size_t song8BitLength = sizeof(song8Bit) / sizeof(song8Bit[0]);
+
+// Riff original tipo palm-mute en Mi menor, sin asignar por ahora (no es
+// ninguna canción existente; queda disponible para otro botón futuro).
 static const MelodyNote songDarkRiff[] = {
     {NOTE_E4, 8}, {NOTE_E4, 8}, {NOTE_E4, 8}, {NOTE_E4, 8}, {NOTE_G4, 8}, {NOTE_E4, 8}, {NOTE_E4, 8}, {NOTE_E4, 8},
     {NOTE_E4, 8}, {NOTE_E4, 8}, {NOTE_E4, 8}, {NOTE_E4, 8}, {NOTE_A4, 8}, {NOTE_G4, 8}, {NOTE_E4, 4},
@@ -78,7 +89,7 @@ struct SongInfo {
 
 static const SongInfo songs[NUM_BUTTONS] = {
     {songHappyBirthday, songHappyBirthdayLength, "Cumple feliz"},
-    {songDarkRiff, songDarkRiffLength, "Riff Oscuro"},
+    {song8Bit, song8BitLength, "Jingle 8-bit"},
     {songFastRiff, songFastRiffLength, "Riff Veloz"},
     {songHeavyRiff, songHeavyRiffLength, "Riff Pesado"},
 };
