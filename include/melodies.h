@@ -63,6 +63,13 @@ static const MelodyNote songTwinkle[] = {
 };
 static const size_t songTwinkleLength = sizeof(songTwinkle) / sizeof(songTwinkle[0]);
 
+// MI — melodía propia del usuario
+static const MelodyNote songCustom[] = {
+    {NOTE_E4, 8}, {NOTE_E4, 8}, {NOTE_E4, 8}, {NOTE_C4, 8}, {NOTE_E4, 8}, {NOTE_G4, 4}, {NOTE_G4, 4},
+    {NOTE_C4, 4}, {NOTE_G4, 4}, {NOTE_E4, 8}, {NOTE_A4, 8}, {NOTE_B4, 8}, {NOTE_AS4, 8}, {NOTE_A4, 4},
+};
+static const size_t songCustomLength = sizeof(songCustom) / sizeof(songCustom[0]);
+
 // Corrida original ascendente/descendente rápida, sin asignar por ahora
 // (queda disponible para otro botón futuro).
 static const MelodyNote songFastRiff[] = {
@@ -102,6 +109,6 @@ struct SongInfo {
 static const SongInfo songs[NUM_BUTTONS] = {
     {songHappyBirthday, songHappyBirthdayLength, "Cumple feliz"},
     {song8Bit, song8BitLength, "Jingle 8-bit"},
-    {songTwinkle, songTwinkleLength, "Estrellita"},
+    {songCustom, songCustomLength, "Mi melodia"},
     {songHeavyRiff, songHeavyRiffLength, "Riff Pesado"},
 };
