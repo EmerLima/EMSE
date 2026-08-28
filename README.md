@@ -1,10 +1,12 @@
 # Piano ESP32-C3 — OLED + Botones + Buzzer
 
-Mini-teclado musical embebido: 4 botones disparan notas en un buzzer pasivo
-(vía PWM/LEDC) y una pantalla OLED SH1106 de 1.3" muestra qué nota está
-sonando. Al arrancar reproduce una melodía de bienvenida a modo de demo.
-También expone un servicio BLE para tocar las mismas 4 notas desde una app
-de celular (ver [BLE](#ble-botones-virtuales) más abajo).
+Mini-teclado musical embebido con dos modos: **teclado** (cada botón toca
+una nota mientras se lo sostiene) y **canciones** (cada botón dispara una
+melodía completa). Una pantalla OLED SH1106 de 1.3" muestra qué está
+sonando, y el sonido sale por un buzzer pasivo (PWM/LEDC). Al arrancar
+reproduce una melodía de bienvenida a modo de demo. También expone un
+servicio BLE para tocar las mismas 4 notas/canciones desde una app de
+celular (ver [BLE](#ble-botones-virtuales) más abajo).
 
 ## Hardware
 
@@ -40,6 +42,29 @@ pines de USB nativo (GPIO18/19), que en la SuperMini no están expuestos en
 el header (GPIO8 tiene el LED azul integrado, GPIO9 el botón BOOT). Si tu
 placa usa otro mapeo de pines, sólo hace falta tocar `include/config.h`.
 
+## Modos: teclado y canciones
+
+Mantener presionado el **botón 1 (DO)** más de 1.2 segundos alterna entre
+los dos modos (definido en `LONG_PRESS_MS`, `include/config.h`):
+
+- **Teclado** (el de siempre): cada botón toca su nota mientras se lo
+  sostiene, y se corta al soltar.
+- **Canciones**: cada botón dispara una melodía completa y no bloqueante.
+  Soltar el botón no la corta — sigue sonando sola hasta el final, o hasta
+  que se presiona otro botón (ahí arranca esa canción nueva, cortando la
+  anterior).
+
+| Botón | Nota (teclado) | Canción |
+|---|---|---|
+| 1 (DO) | DO | Cumpleaños Feliz |
+| 2 (RE) | RE | Estrellita dónde estás |
+| 3 (MI) | MI | Martinillo (Frère Jacques) |
+| 4 (FA) | FA | Para Elisa (fragmento) |
+
+La pantalla siempre muestra en qué modo estás y cómo volver al otro. Las
+melodías están en `include/melodies.h` — agregar una nueva es sólo sumar
+un array de `{nota, duración}` más una entrada en el array `songs`.
+
 ## Arquitectura (sistema embebido: superloop no bloqueante)
 
 ```
@@ -50,7 +75,7 @@ include/          Headers públicos de cada módulo (drivers + app)
   buzzer.h        Driver PWM/LEDC de bajo nivel (noteOn/noteOff)
   melody_player.h Reproductor de melodías no bloqueante
   display.h       Driver de la OLED (U8g2)
-  melodies.h       Datos de melodías (ej. demo de bienvenida)
+  melodies.h       Melodía de bienvenida + las 4 canciones del modo canciones
   ble.h           Servidor BLE: botones virtuales por GATT
 src/               Implementación de cada módulo
   main.cpp         setup()/loop(): arma el superloop
@@ -102,9 +127,11 @@ bits 0-1     = índice de nota: 0=DO, 1=RE, 2=MI, 3=FA
 ```
 
 Un botón virtual se comporta exactamente igual que uno físico (mismo
-código en `main.cpp`): sostener = nota sostenida, soltar = corta el
-sonido. Si suena la melodía de bienvenida, los eventos BLE se ignoran
-igual que los botones físicos.
+código en `main.cpp`), incluyendo el modo activo: en modo teclado
+sostener/soltar toca/corta la nota, en modo canciones dispara la melodía
+de ese botón. Mientras suena la melodía de bienvenida al arrancar, los
+eventos BLE (y los botones físicos) se ignoran; una vez terminada, quedan
+libres — incluso para interrumpir una canción en curso y arrancar otra.
 
 ## Compilar y flashear (PlatformIO)
 

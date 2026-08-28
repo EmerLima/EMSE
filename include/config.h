@@ -43,3 +43,7 @@
 
 // Tiempo de anti-rebote (debounce) en milisegundos
 #define DEBOUNCE_MS 25
+
+// Mantener presionado el botón 1 (DO) por este tiempo alterna entre
+// modo teclado y modo canciones.
+#define LONG_PRESS_MS 1200

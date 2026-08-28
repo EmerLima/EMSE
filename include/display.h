@@ -7,5 +7,6 @@
 void displayInit();
 void displayShowBoot();
 void displayShowIdle();
+void displayShowSongsIdle();
 void displayShowNote(const char *noteName);
 void displayShowMelody(const char *melodyName);

@@ -27,9 +27,20 @@ void displayShowBoot() {
 void displayShowIdle() {
   u8g2.clearBuffer();
   u8g2.setFont(u8g2_font_ncenB08_tr);
-  u8g2.drawStr(14, 24, "Modo teclado");
+  u8g2.drawStr(14, 20, "Modo teclado");
   u8g2.setFont(u8g2_font_6x10_tr);
-  u8g2.drawStr(2, 48, "Presiona un boton");
+  u8g2.drawStr(2, 40, "Presiona un boton");
+  u8g2.drawStr(2, 54, "Mantene DO: canciones");
+  u8g2.sendBuffer();
+}
+
+void displayShowSongsIdle() {
+  u8g2.clearBuffer();
+  u8g2.setFont(u8g2_font_ncenB08_tr);
+  u8g2.drawStr(4, 20, "Modo canciones");
+  u8g2.setFont(u8g2_font_6x10_tr);
+  u8g2.drawStr(2, 40, "Presiona un boton");
+  u8g2.drawStr(2, 54, "Mantene DO: teclado");
   u8g2.sendBuffer();
 }
 
